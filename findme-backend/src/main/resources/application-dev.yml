@@ -1,0 +1,31 @@
+# Dev profile — uses local PostgreSQL, no Redis required
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:findme}
+    username: ${DB_USERNAME:findme}
+    password: ${DB_PASSWORD:findme_dev_2024}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: true
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+
+logging:
+  level:
+    com.findme: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.flywaydb: INFO
